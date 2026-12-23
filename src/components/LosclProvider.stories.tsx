@@ -28,7 +28,7 @@ const meta = preview.meta({
   parameters: { ownProvider: true },
   args: { children: null },
   render: (_, { globals }) => {
-    const [mode, setMode] = createSignal<Mode>(globals.theme);
+    const [mode, setMode] = createSignal<Mode>(() => globals.theme);
     const [custom, setCustom] = createSignal(false);
     return (
       <LosclProvider mode={mode()} theme={custom() ? BLUE : undefined}>
@@ -72,6 +72,18 @@ Switching.test("goes back to the defaults", async ({ canvas, userEvent }) => {
   await userEvent.click(checkbox);
   await waitFor(() => expect(token("accent")).toBe("#f0f0f0"));
   await expect(root.style).toHaveLength(0);
+});
+
+export const UnsetModeToken = meta.story({
+  tags: ["!dev"],
+  render: () => (
+    <LosclProvider theme={{ common: { accent: "red" }, light: { accent: undefined } }}>
+      {null}
+    </LosclProvider>
+  ),
+  play: async () => {
+    await waitFor(() => expect(root.style.getPropertyValue("--accent")).toBe("red"));
+  },
 });
 
 const system = Object.assign(new EventTarget(), { matches: false });

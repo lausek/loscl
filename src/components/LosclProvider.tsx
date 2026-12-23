@@ -48,13 +48,20 @@ export function LosclProvider(props: LosclProviderProps) {
   createEffect(
     () => {
       const mode = resolvedMode();
-      return { mode, tokens: { ...props.theme?.common, ...props.theme?.[mode] } };
+      // An undefined token counts as left out, so it must not replace the one from `common`.
+      const tokens = Object.fromEntries(
+        [
+          ...Object.entries(props.theme?.common ?? {}),
+          ...Object.entries(props.theme?.[mode] ?? {}),
+        ].filter(([, value]) => value !== undefined),
+      );
+      return { mode, tokens };
     },
     ({ mode, tokens }) => {
       const root = document.documentElement;
       root.dataset.theme = mode;
       for (const [token, value] of Object.entries(tokens)) {
-        root.style.setProperty(`--${token}`, value ?? null);
+        root.style.setProperty(`--${token}`, value);
       }
       return () => {
         delete root.dataset.theme;
