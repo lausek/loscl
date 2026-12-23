@@ -1,0 +1,110 @@
+/*
+ * The look of lausek.eu: black on white, white on black in dark mode, without a
+ * color accent. Square corners everywhere, and an eerie-black app bar whose
+ * lower edge is a slanted, shadowed band. Roboto Light for text, Play for the
+ * title and hero numbers, Titillium Web for headings.
+ *
+ * The theme is data-theme on <html>: "light" (the default) or "dark".
+ */
+:root {
+  color-scheme: light;
+  --eerie-black: #131313;
+
+  --page: #ffffff;
+  --surface: #f6f6f6;
+  --surface-2: #ebebeb;
+  --ink: var(--eerie-black);
+  --muted: #646562;
+  --line: #e2e2e2;
+  --axis: #c4c4c4;
+
+  /* Monochrome accent. Fills: buttons, checks, focus rings. */
+  --accent: var(--eerie-black);
+  --on-accent: #ffffff;
+  --accent-soft: #e6e6e6;
+  --danger: #d03536;
+  --on-danger: #ffffff;
+  /* Danger text on a light tint of --danger, where --danger itself is too faint to read. */
+  --danger-ink: #b02a2b;
+  --good: #1f7a14;
+
+  --chip-bg: var(--eerie-black);
+  --chip-ink: #ffffff;
+  /* Secondary buttons and chips: outlined, so they don't read as the solid ones. */
+  --tonal-bg: #ffffff;
+  --tonal-ink: var(--eerie-black);
+  --tonal-edge: var(--eerie-black);
+  --outlined-bg: #ffffff;
+  --outlined-ink: var(--eerie-black);
+  --outlined-edge: var(--eerie-black);
+  /* The rule along a sheet's top edge. */
+  --sheet-edge: var(--eerie-black);
+
+  --appbar-bg: var(--eerie-black);
+  --appbar-ink: #ffffff;
+  --appbar-muted: #b5b6b3;
+  --appbar-shadow: drop-shadow(0 0 0.75rem gray);
+  /* Height of the slanted band below the app bar: about 1.4deg across a phone. */
+  --appbar-slant: min(2.5vw, 11px);
+
+  --content-width: 42rem;
+
+  --font-body: "Roboto", system-ui, sans-serif;
+  --font-display: "Play", var(--font-body);
+  --font-heading: "Titillium Web", var(--font-body);
+
+  /* Chart series, told apart in both themes. None reads as the --good green. */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #821782;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #99001a;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+  --series-none: #c4c4c4;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page: var(--eerie-black);
+  --surface: #1e1e1e;
+  --surface-2: #2a2a2a;
+  --ink: #f0f0f0;
+  --muted: #9a9b98;
+  --line: #2c2c2c;
+  --axis: #474747;
+
+  --accent: #f0f0f0;
+  --on-accent: var(--eerie-black);
+  --accent-soft: #333333;
+  --danger: #eb6263;
+  --on-danger: var(--eerie-black);
+  --danger-ink: #f08a8b;
+  --good: #53c556;
+
+  --chip-bg: #3a3a3a;
+  --tonal-bg: var(--chip-bg);
+  --tonal-ink: var(--chip-ink);
+  --tonal-edge: transparent;
+  --outlined-bg: var(--accent);
+  --outlined-ink: var(--on-accent);
+  --outlined-edge: transparent;
+  /* A white rule would glare on the dark page; a grey one marks the edge instead. */
+  --sheet-edge: #5a5a5a;
+
+  /* A shade darker than the page, so the bar still reads as the panel in front. */
+  --appbar-bg: #050505;
+  --appbar-shadow: drop-shadow(0 0 0.75rem rgb(0 0 0 / 0.9));
+
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #9c2a9c;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #9c3a44;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+  --series-none: #4a4a4a;
+}

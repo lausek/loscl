@@ -1,0 +1,20 @@
+.loscl-section-head {
+  padding: 0 4px 10px;
+}
+.loscl-section-heading {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+}
+.loscl-section-subtitle {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.loscl-section-title {
+  padding: 0 4px 8px;
+  color: var(--muted);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+}

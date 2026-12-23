@@ -1,0 +1,18 @@
+.loscl-icon {
+  display: block;
+  flex-shrink: 0;
+}
+.loscl-icon-turn {
+  transition: rotate 0.15s;
+}
+.loscl-icon-open {
+  rotate: 90deg;
+}
+.loscl-icon-spinning {
+  animation: loscl-spin 1s linear infinite;
+}
+@keyframes loscl-spin {
+  to {
+    rotate: 360deg;
+  }
+}

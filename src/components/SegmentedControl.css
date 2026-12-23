@@ -1,0 +1,25 @@
+.loscl-segmented {
+  display: inline-flex;
+  gap: 2px;
+  min-width: 0;
+  background: var(--surface-2);
+  padding: 3px;
+}
+.loscl-segmented-option {
+  padding: 6px 14px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+@media (hover: hover) {
+  .loscl-segmented-option:hover {
+    color: var(--ink);
+  }
+}
+.loscl-segmented-option:active {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.loscl-segmented-option[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}

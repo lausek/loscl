@@ -1,0 +1,56 @@
+{
+  "name": "loscl",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@10.30.3",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "src",
+    "!src/**/*.stories.tsx"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles/index.css",
+    "./fonts.css": "./src/styles/fonts.css"
+  },
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "build": "storybook build -o dist",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "check": "pnpm lint && pnpm typecheck && pnpm test"
+  },
+  "peerDependencies": {
+    "@solidjs/web": "^2.0.5",
+    "solid-js": "^2.0.5"
+  },
+  "dependencies": {
+    "@fontsource/play": "^5.3.1",
+    "@fontsource/roboto": "^5.3.1",
+    "@fontsource/titillium-web": "^5.3.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.1.9",
+    "@biomejs/biome": "^2.6.12",
+    "@solidjs/babel-plugin": "^2.0.5",
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@solidjs/web": "^2.0.6",
+    "@storybook/addon-a11y": "^11.1.0",
+    "@storybook/addon-docs": "^11.1.0",
+    "@storybook/addon-vitest": "^11.1.0",
+    "@vitest/browser": "^5.1.2",
+    "@vitest/browser-playwright": "^5.1.2",
+    "playwright": "^1.66.1",
+    "solid-js": "^2.0.6",
+    "storybook": "^11.1.0",
+    "storybook-solidjs-vite": "^11.0.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

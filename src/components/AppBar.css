@@ -1,0 +1,60 @@
+/* The bar ends in a slanted band (its ::after); the shadow follows both as one shape. */
+.loscl-app-bar {
+  --focus-ring: var(--appbar-ink);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--appbar-bg);
+  color: var(--appbar-ink);
+  filter: var(--appbar-shadow);
+  padding: calc(env(safe-area-inset-top) + 10px) 20px 10px;
+}
+.loscl-app-bar::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% - 1px);
+  height: calc(var(--appbar-slant) + 1px);
+  background: var(--appbar-bg);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  pointer-events: none;
+}
+.loscl-app-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+.loscl-app-bar-text {
+  min-width: 0;
+}
+.loscl-app-title {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.loscl-app-status {
+  overflow: hidden;
+  color: var(--appbar-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.loscl-app-bar-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+}
+/* Starts below the slanted band, which overlaps the top of the page. */
+.loscl-content {
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding: calc(var(--appbar-slant) + 8px) 16px calc(env(safe-area-inset-bottom) + 24px);
+}

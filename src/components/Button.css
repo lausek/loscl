@@ -1,0 +1,54 @@
+.loscl-button {
+  background: var(--button-bg);
+  padding: 10px 18px;
+  font-weight: 500;
+}
+.loscl-button-primary {
+  --button-bg: var(--accent);
+  --button-hover: color-mix(in srgb, var(--accent), var(--on-accent) 18%);
+  --button-press: color-mix(in srgb, var(--accent), var(--on-accent) 32%);
+  color: var(--on-accent);
+  padding: 12px 20px;
+}
+/* Outlined in light mode, a grey chip in dark mode. */
+.loscl-button-tonal {
+  --button-bg: var(--tonal-bg);
+  --button-hover: color-mix(in srgb, var(--tonal-bg), var(--tonal-ink) 9%);
+  --button-press: color-mix(in srgb, var(--tonal-bg), var(--tonal-ink) 20%);
+  color: var(--tonal-ink);
+  box-shadow: inset 0 0 0 1px var(--tonal-edge);
+}
+.loscl-button-danger {
+  --button-bg: color-mix(in srgb, var(--danger) 12%, transparent);
+  --button-hover: color-mix(in srgb, var(--danger) 18%, transparent);
+  --button-press: color-mix(in srgb, var(--danger) 26%, transparent);
+  color: var(--danger-ink);
+}
+.loscl-button-danger-solid {
+  --button-bg: var(--danger);
+  --button-hover: color-mix(in srgb, var(--danger), black 10%);
+  --button-press: color-mix(in srgb, var(--danger), black 22%);
+  color: var(--on-danger);
+  font-weight: 600;
+}
+.loscl-icon-button {
+  /* Tints of the icon's color, so they show on any background, also the black bar. */
+  --button-hover: color-mix(in srgb, currentColor 8%, transparent);
+  --button-press: color-mix(in srgb, currentColor 18%, transparent);
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+}
+/* Only for real pointers: on touch, hover would stick after a tap. */
+@media (hover: hover) {
+  .loscl-button:hover:not(:disabled),
+  .loscl-icon-button:hover:not(:disabled) {
+    background: var(--button-hover);
+  }
+}
+.loscl-button:active:not(:disabled),
+.loscl-icon-button:active:not(:disabled) {
+  background: var(--button-press);
+}

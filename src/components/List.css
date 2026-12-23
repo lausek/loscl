@@ -1,0 +1,77 @@
+.loscl-list {
+  background: var(--surface);
+  list-style: none;
+}
+.loscl-list-item {
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+}
+/* Hairline divider, inset to the row padding. */
+.loscl-list-item + .loscl-list-item {
+  box-shadow:
+    inset 16px 0 0 var(--surface),
+    inset 0 0.5px 0 var(--line);
+}
+/* Inset past the leading avatar. */
+.loscl-list-item + .loscl-list-item:has(.loscl-list-leading) {
+  box-shadow:
+    inset 70px 0 0 var(--surface),
+    inset 0 0.5px 0 var(--line);
+}
+.loscl-list-row {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 12px 16px;
+  text-align: left;
+}
+button.loscl-list-row:focus-visible {
+  outline-offset: -2px;
+}
+.loscl-list-row-selected {
+  background: var(--accent-soft);
+}
+@media (hover: hover) {
+  button.loscl-list-row:not(.loscl-list-row-selected):hover {
+    background: color-mix(in srgb, var(--ink) 4%, transparent);
+  }
+}
+button.loscl-list-row:active,
+button.loscl-list-row:not(.loscl-list-row-selected):active {
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.loscl-list-text {
+  flex: 1;
+  min-width: 0;
+}
+.loscl-list-title,
+.loscl-list-subtitle {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.loscl-list-title {
+  font-weight: 500;
+}
+.loscl-list-subtitle,
+.loscl-list-trailing {
+  color: var(--muted);
+}
+.loscl-list-subtitle {
+  font-size: 12px;
+}
+.loscl-list-trailing {
+  flex-shrink: 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.loscl-list-actions {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--muted);
+  padding-right: 8px;
+}

@@ -1,0 +1,17 @@
+/* Tailwind's layer order, so its utilities and an app's unlayered CSS win over the components. */
+@layer theme, base, components, utilities;
+
+@import "./tokens.css" layer(theme);
+@import "./base.css" layer(base);
+@import "../components/AppBar.css" layer(components);
+@import "../components/Avatar.css" layer(components);
+@import "../components/Button.css" layer(components);
+@import "../components/Card.css" layer(components);
+@import "../components/Chip.css" layer(components);
+@import "../components/Form.css" layer(components);
+@import "../components/Icons.css" layer(components);
+@import "../components/List.css" layer(components);
+@import "../components/NavMenu.css" layer(components);
+@import "../components/Section.css" layer(components);
+@import "../components/SegmentedControl.css" layer(components);
+@import "../components/Sheet.css" layer(components);

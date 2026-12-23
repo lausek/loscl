@@ -1,0 +1,82 @@
+.loscl-field-label {
+  display: block;
+  font-size: 14px;
+}
+.loscl-form-subtitle {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+.loscl-field-control {
+  margin-top: 4px;
+}
+.loscl-field-error {
+  margin-top: 4px;
+  color: var(--danger);
+  font-size: 14px;
+}
+.loscl-input {
+  width: 100%;
+  background: var(--surface-2);
+  padding: 11px 14px;
+  color: var(--ink);
+  /* Below 16px, iOS zooms into a focused field. */
+  font-size: 16px;
+  outline: none;
+}
+.loscl-input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.loscl-input:focus {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.loscl-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.loscl-checkbox:has(:disabled) {
+  cursor: default;
+}
+/* Centers the first line on the box. */
+.loscl-checkbox-text {
+  padding-top: 1.5px;
+}
+/* The list's SelectionMark at the size of a form control. */
+.loscl-checkbox-input {
+  appearance: none;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  box-shadow: inset 0 0 0 2px var(--muted);
+  cursor: inherit;
+  transition: background-color 0.12s;
+}
+.loscl-checkbox-input:checked {
+  background: var(--accent);
+  box-shadow: none;
+  color: var(--on-accent);
+}
+.loscl-checkbox-input:checked::before {
+  content: "✓";
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+.loscl-checkbox-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .loscl-checkbox:hover > .loscl-checkbox-input:not(:checked, :disabled) {
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+}
+.loscl-checkbox:active > .loscl-checkbox-input:not(:checked, :disabled) {
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+}

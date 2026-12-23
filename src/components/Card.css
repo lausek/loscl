@@ -1,0 +1,30 @@
+.loscl-card {
+  background: var(--surface);
+  padding: 20px;
+  font-size: 14px;
+}
+.loscl-card-title {
+  margin-bottom: 4px;
+  font-family: var(--font-heading);
+  font-size: inherit;
+  font-weight: 600;
+}
+.loscl-hero {
+  padding: 4px 4px 16px;
+}
+.loscl-hero-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+.loscl-hero-value {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.loscl-hero-note {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
