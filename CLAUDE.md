@@ -17,5 +17,6 @@ Vitest runs every story in Chromium, in the light and the dark theme, with its `
 - One story per component, showing all its variants below each other and named like its `title`, so the Storybook
   sidebar stays a flat list. Stories only for tests get the tag `!dev`, which hides them there.
 - Class names start with `loscl-`, which the reset in `src/styles/base.css` relies on. Colors come from
-  `src/styles/tokens.css`, each defined for both themes.
+  `src/styles/tokens.css`, each defined for both themes and listed in `src/styles/tokens.ts`. Apps change them through
+  `LosclProvider`, never by overriding the CSS.
 - Tailwind is not available here, but apps may use it: keep the CSS in the layers of `src/styles/index.css`.

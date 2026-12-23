@@ -4,7 +4,8 @@
  * lower edge is a slanted, shadowed band. Roboto Light for text, Play for the
  * title and hero numbers, Titillium Web for headings.
  *
- * The theme is data-theme on <html>: "light" (the default) or "dark".
+ * These are the defaults: apps change them through LosclProvider, which also sets
+ * data-theme on <html>: "light" (the default) or "dark". tokens.ts lists the names.
  */
 :root {
   color-scheme: light;

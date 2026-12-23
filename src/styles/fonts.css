@@ -1,4 +1,4 @@
-/* The families the tokens name. Skip this file to bring other fonts and set --font-* instead. */
+/* The families the tokens name. Skip this file to bring other fonts and set the font-* tokens on LosclProvider instead. */
 @import "@fontsource/play/700.css";
 @import "@fontsource/roboto/300.css";
 @import "@fontsource/roboto/400.css";
