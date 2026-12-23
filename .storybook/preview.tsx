@@ -1,12 +1,13 @@
 import addonA11y from "@storybook/addon-a11y";
 import addonDocs from "@storybook/addon-docs";
 import { createDecorator, definePreview } from "storybook-solidjs-vite";
+import { LosclProvider } from "../src/components/LosclProvider";
 import "../src/styles/fonts.css";
 import "../src/styles/index.css";
 
 const withTheme = createDecorator((Story, context) => {
-  document.documentElement.dataset.theme = context.globals.theme;
-  return Story();
+  if (context.parameters.ownProvider) return Story();
+  return <LosclProvider mode={context.globals.theme}>{Story()}</LosclProvider>;
 });
 
 export default definePreview({

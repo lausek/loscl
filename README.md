@@ -24,5 +24,20 @@ import "loscl/styles.css";
 
 The package ships its TypeScript source, so the app needs Vite with `@solidjs/vite-plugin`.
 
-The theme is `data-theme="light"` or `"dark"` on `<html>`, light without one. To change the look, override the
-variables in [`src/styles/tokens.css`](src/styles/tokens.css).
+Wrap the app in one `LosclProvider` to pick the mode and change the look. Both can change at any time:
+
+```tsx
+<LosclProvider
+  mode="system" // or "light", the default, or "dark"
+  theme={{
+    common: { "font-body": "Inter, sans-serif" },
+    light: { accent: "#0b57d0" },
+    dark: { accent: "#8ab4f8" },
+  }}
+>
+  <App />
+</LosclProvider>;
+```
+
+The tokens and their defaults are in [`src/styles/tokens.css`](src/styles/tokens.css). Without a provider, the app gets
+the default look in light mode.
