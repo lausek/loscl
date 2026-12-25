@@ -24,6 +24,26 @@
   font-size: 16px;
   outline: none;
 }
+.loscl-input-frame {
+  position: relative;
+}
+.loscl-input-frame > .loscl-input {
+  padding-left: 40px;
+}
+.loscl-input-leading {
+  position: absolute;
+  inset-block: 0;
+  left: 14px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  pointer-events: none;
+}
+/* The input's padding leaves room for this size, whatever the icon's own. */
+.loscl-input-leading .loscl-icon {
+  width: 18px;
+  height: 18px;
+}
 .loscl-input::placeholder {
   color: var(--muted);
   opacity: 1;
