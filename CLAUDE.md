@@ -1,6 +1,6 @@
 # loscl
 
-lausek's own Solid 2 component library, shared between his apps. pnpm only. The look comes from `loet`.
+lausek's own Solid 2 component library, shared between his apps. pnpm only. The look is that of lausek.eu.
 
 ## Checks
 

@@ -8,6 +8,7 @@ export * from "./components/Icons";
 export * from "./components/List";
 export * from "./components/LosclProvider";
 export * from "./components/NavMenu";
+export * from "./components/ScrollRefresh";
 export * from "./components/Section";
 export * from "./components/SegmentedControl";
 export * from "./components/Sheet";
