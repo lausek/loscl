@@ -1,5 +1,5 @@
 import type { JSX } from "@solidjs/web";
-import { Show } from "solid-js";
+import { omit, Show } from "solid-js";
 import { ariaState } from "./aria";
 import { ChevronIcon } from "./Icons";
 
@@ -23,6 +23,8 @@ export interface ListRowProps {
   actions?: JSX.Element;
   /** Makes the row a button. */
   onClick?: () => void;
+  /** More attributes for that button, e.g. pointer handlers for a long press. */
+  buttonProps?: Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, "type" | "onClick" | "children">;
   /** For rows that can be selected: whether this one is. */
   selected?: boolean;
   /** For rows that open up: whether this one is open. Shows a chevron. */
@@ -60,8 +62,9 @@ export function ListRow(props: ListRowProps) {
     <li class="loscl-list-item">
       <Show when={props.onClick} fallback={<div class={rowClass()}>{content()}</div>}>
         <button
+          {...omit(props.buttonProps ?? {}, "class")}
           type="button"
-          class={rowClass()}
+          class={[rowClass(), props.buttonProps?.class]}
           aria-pressed={ariaState(props.selected)}
           aria-expanded={ariaState(props.expanded)}
           onClick={() => props.onClick?.()}

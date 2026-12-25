@@ -6,6 +6,11 @@ export interface SheetProps {
   title: string;
   /** The user asked to close the sheet, with Escape or a click beside it. Stop rendering it. */
   onClose: () => void;
+  /**
+   * What has the focus at first: the first control inside, unless another has `autofocus`, or the
+   * `sheet` itself, which keeps an on-screen keyboard closed when that control is a text field.
+   */
+  initialFocus?: "control" | "sheet";
   children: JSX.Element;
 }
 
@@ -13,7 +18,11 @@ export interface SheetProps {
 export function Sheet(props: SheetProps) {
   return (
     <Modal label={props.title} class="loscl-sheet" onClose={() => props.onClose()}>
-      <div class="loscl-sheet-body">
+      <div
+        class="loscl-sheet-body"
+        tabindex={props.initialFocus === "sheet" ? "-1" : undefined}
+        autofocus={props.initialFocus === "sheet"}
+      >
         <div class="loscl-sheet-handle" />
         <h2 class="loscl-sheet-title">{props.title}</h2>
         {props.children}
