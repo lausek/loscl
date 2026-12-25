@@ -41,3 +41,7 @@ Wrap the app in one `LosclProvider` to pick the mode and change the look. Both c
 
 The tokens and their defaults are in [`src/styles/tokens.css`](src/styles/tokens.css). Without a provider, the app gets
 the default look in light mode.
+
+## License
+
+[MIT](LICENSE)
