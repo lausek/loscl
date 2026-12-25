@@ -45,15 +45,13 @@ export const All = meta.story({
           value={span()}
           onChange={setSpan}
         />
-        <div style={{ width: "100%" }}>
-          <SegmentedControl
-            label="How often"
-            size="fill"
-            options={CADENCES}
-            value={cadence()}
-            onChange={setCadence}
-          />
-        </div>
+        <SegmentedControl
+          label="How often"
+          size="fill"
+          options={CADENCES}
+          value={cadence()}
+          onChange={setCadence}
+        />
       </div>
     );
   },

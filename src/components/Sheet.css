@@ -14,10 +14,12 @@
   max-height: 90dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
-  outline: none;
   background: var(--page);
   border-top: 4px solid var(--sheet-edge);
   padding: 8px 20px calc(env(safe-area-inset-bottom) + 20px);
+}
+.loscl-sheet-body[tabindex="-1"] {
+  outline: none;
 }
 .loscl-sheet-handle {
   width: 36px;
