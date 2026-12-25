@@ -11,3 +11,4 @@ export * from "./components/NavMenu";
 export * from "./components/Section";
 export * from "./components/SegmentedControl";
 export * from "./components/Sheet";
+export * from "./hooks/useScrollRefresh";
