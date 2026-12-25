@@ -19,7 +19,7 @@
   },
   "scripts": {
     "dev": "storybook dev -p 6006",
-    "build": "storybook build -o dist",
+    "build": "pnpm typecheck && storybook build -o dist",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",

@@ -15,7 +15,7 @@ export function ScrollRefresh(props: { onTrigger?: () => unknown }) {
         left: "50%",
         top: `${MAX_HEIGHT * (1 - Math.exp(-2 * clampedPercentage()))}px`,
         opacity: percentage(),
-        zIndex: 15,
+        "z-index": 15,
       }}
     >
       <Avatar>
