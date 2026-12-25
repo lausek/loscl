@@ -39,6 +39,11 @@
   color: var(--muted);
   pointer-events: none;
 }
+/* The input's padding leaves room for this size, whatever the icon's own. */
+.loscl-input-leading .loscl-icon {
+  width: 18px;
+  height: 18px;
+}
 .loscl-input::placeholder {
   color: var(--muted);
   opacity: 1;

@@ -55,7 +55,10 @@ export function Field(props: FieldProps) {
 }
 
 export interface TextInputProps extends JSX.InputHTMLAttributes<HTMLInputElement> {
-  /** Inside the field before the text, usually an icon. */
+  /**
+   * Inside the field before the text, usually an icon, which is always drawn at 18px. Don't add or
+   * remove it later: that recreates the input, which loses its text and focus.
+   */
   leading?: JSX.Element;
 }
 

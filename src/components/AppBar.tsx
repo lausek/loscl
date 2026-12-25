@@ -12,6 +12,7 @@ export interface AppBarProps {
 /**
  * The black bar at the top of an app. It stays in view while the page scrolls. Its height, without
  * the slanted band, is `--appbar-height` on `<html>`, for content that sticks right below it.
+ * Mount only one at a time, as they would overwrite each other's height.
  */
 export function AppBar(props: AppBarProps) {
   let bar!: HTMLElement;
@@ -19,7 +20,8 @@ export function AppBar(props: AppBarProps) {
     const root = document.documentElement;
     const publish = () => root.style.setProperty("--appbar-height", `${bar.offsetHeight}px`);
     const observer = new ResizeObserver(publish);
-    observer.observe(bar);
+    // The padding counts too, as it changes with the safe area.
+    observer.observe(bar, { box: "border-box" });
     publish();
     return () => {
       observer.disconnect();
