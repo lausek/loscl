@@ -2,6 +2,7 @@ import { createSignal } from "solid-js";
 import { expect } from "storybook/test";
 import preview from "../../.storybook/preview";
 import { Checkbox, Field, Select, TextInput } from "./Form";
+import { SearchIcon } from "./Icons";
 
 const meta = preview.meta({ title: "Form", component: Field });
 
@@ -15,6 +16,12 @@ export const All = meta.story({
         <Field label="Name">
           <TextInput placeholder="e.g. Groceries" />
         </Field>
+        <TextInput
+          type="search"
+          leading={<SearchIcon />}
+          placeholder="Search"
+          aria-label="Search tags"
+        />
         <Field label="Counts as" subtitle="Only spending shows on the timeline.">
           <Select>
             <option>Spending</option>
@@ -45,6 +52,10 @@ export const All = meta.story({
     const input = canvas.getByRole("textbox", { name: "Name" });
     await userEvent.type(input, "Travel");
     await expect(input).toHaveValue("Travel");
+
+    const search = canvas.getByRole("searchbox", { name: "Search tags" });
+    await userEvent.type(search, "food");
+    await expect(search).toHaveValue("food");
 
     await expect(canvas.getByRole("combobox", { name: "Counts as" })).toHaveAccessibleDescription(
       "Only spending shows on the timeline.",

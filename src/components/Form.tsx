@@ -54,17 +54,32 @@ export function Field(props: FieldProps) {
   );
 }
 
+export interface TextInputProps extends JSX.InputHTMLAttributes<HTMLInputElement> {
+  /** Inside the field before the text, usually an icon. */
+  leading?: JSX.Element;
+}
+
 /** Takes every attribute of an `<input>`. */
-export function TextInput(props: JSX.InputHTMLAttributes<HTMLInputElement>) {
+export function TextInput(props: TextInputProps) {
   const field = useContext(FieldContext);
-  return (
+  const input = () => (
     <input
       id={field?.id}
       aria-describedby={field?.describedBy()}
       aria-invalid={field?.invalid() ? "true" : undefined}
-      {...omit(props, "class")}
+      {...omit(props, "leading", "class")}
       class={["loscl-input", props.class]}
     />
+  );
+  return (
+    <Show when={props.leading} fallback={input()}>
+      {(leading) => (
+        <div class="loscl-input-frame">
+          <span class="loscl-input-leading">{leading()}</span>
+          {input()}
+        </div>
+      )}
+    </Show>
   );
 }
 

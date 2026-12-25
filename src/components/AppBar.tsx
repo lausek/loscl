@@ -1,5 +1,5 @@
 import type { JSX } from "@solidjs/web";
-import { Show } from "solid-js";
+import { onSettled, Show } from "solid-js";
 
 export interface AppBarProps {
   title: string;
@@ -7,14 +7,28 @@ export interface AppBarProps {
   status?: JSX.Element;
   /** `IconButton`s at the end of the bar. */
   actions?: JSX.Element;
-  /** The bar's element, e.g. to measure its height. */
-  ref?: (element: HTMLElement) => void;
 }
 
-/** The black bar at the top of an app. It stays in view while the page scrolls. */
+/**
+ * The black bar at the top of an app. It stays in view while the page scrolls. Its height, without
+ * the slanted band, is `--appbar-height` on `<html>`, for content that sticks right below it.
+ */
 export function AppBar(props: AppBarProps) {
+  let bar!: HTMLElement;
+  onSettled(() => {
+    const root = document.documentElement;
+    const publish = () => root.style.setProperty("--appbar-height", `${bar.offsetHeight}px`);
+    const observer = new ResizeObserver(publish);
+    observer.observe(bar);
+    publish();
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--appbar-height");
+    };
+  });
+
   return (
-    <header class="loscl-app-bar" ref={(element) => props.ref?.(element)}>
+    <header class="loscl-app-bar" ref={bar}>
       <div class="loscl-app-bar-row">
         <div class="loscl-app-bar-text">
           <h1 class="loscl-app-title">{props.title}</h1>
