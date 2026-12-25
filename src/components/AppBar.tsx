@@ -7,12 +7,14 @@ export interface AppBarProps {
   status?: JSX.Element;
   /** `IconButton`s at the end of the bar. */
   actions?: JSX.Element;
+  /** The bar's element, e.g. to measure its height. */
+  ref?: (element: HTMLElement) => void;
 }
 
 /** The black bar at the top of an app. It stays in view while the page scrolls. */
 export function AppBar(props: AppBarProps) {
   return (
-    <header class="loscl-app-bar">
+    <header class="loscl-app-bar" ref={(element) => props.ref?.(element)}>
       <div class="loscl-app-bar-row">
         <div class="loscl-app-bar-text">
           <h1 class="loscl-app-title">{props.title}</h1>

@@ -11,6 +11,23 @@
   font-size: 13px;
   font-weight: 500;
 }
+.loscl-segmented-fill {
+  display: flex;
+}
+.loscl-segmented-fill > .loscl-segmented-option {
+  flex: 1;
+  padding-inline: 4px;
+  white-space: nowrap;
+}
+.loscl-segmented-compact {
+  flex-shrink: 0;
+  padding: 2px;
+}
+.loscl-segmented-compact > .loscl-segmented-option {
+  min-width: 34px;
+  padding-inline: 7px;
+  white-space: nowrap;
+}
 @media (hover: hover) {
   .loscl-segmented-option:hover {
     color: var(--ink);

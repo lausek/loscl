@@ -61,6 +61,22 @@ export const FormOpen = meta.story({
   },
 });
 
+export const FocusOnSheet = meta.story({
+  tags: ["!dev"],
+  render: (args) => (
+    <Sheet title={args.title} onClose={args.onClose} initialFocus="sheet">
+      <Field label="Name">
+        <TextInput />
+      </Field>
+    </Sheet>
+  ),
+  play: async ({ canvas }) => {
+    const dialog = await canvas.findByRole("dialog");
+    await waitFor(() => expect(dialog.firstElementChild).toHaveFocus());
+    await expect(canvas.getByLabelText("Name")).not.toHaveFocus();
+  },
+});
+
 FormOpen.test("closes once and gives the focus back", async ({ args, canvas, userEvent }) => {
   await userEvent.click(canvas.getByRole("button", { name: "Add" }));
   await waitFor(() => expect(canvas.queryByRole("dialog")).toBeNull());

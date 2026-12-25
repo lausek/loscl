@@ -1,5 +1,5 @@
 import { createSignal, For, Show } from "solid-js";
-import { expect } from "storybook/test";
+import { expect, fn } from "storybook/test";
 import preview from "../../.storybook/preview";
 import { Avatar, SelectionMark } from "./Avatar";
 import { IconButton } from "./Button";
@@ -7,6 +7,8 @@ import { Chip } from "./Chip";
 import { EditIcon, PlusIcon } from "./Icons";
 import { List, ListRow } from "./List";
 import { SectionTitle } from "./Section";
+
+const onPointerDown = fn();
 
 const meta = preview.meta({ title: "List", component: ListRow });
 
@@ -50,6 +52,7 @@ function Selecting() {
             title={name}
             selected={selected().includes(name)}
             onClick={() => toggle(name)}
+            buttonProps={{ onPointerDown }}
           />
         )}
       </For>
@@ -105,10 +108,12 @@ export const All = meta.story({
     </div>
   ),
   play: async ({ canvas, userEvent }) => {
+    onPointerDown.mockClear();
     const fuel = canvas.getByRole("button", { name: "Fuel" });
     await expect(fuel).toHaveAttribute("aria-pressed", "false");
     await userEvent.click(fuel);
     await expect(fuel).toHaveAttribute("aria-pressed", "true");
+    await expect(onPointerDown).toHaveBeenCalledOnce();
 
     const fixedCosts = canvas.getByRole("button", { expanded: false });
     await userEvent.click(fixedCosts);

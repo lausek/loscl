@@ -1,4 +1,5 @@
 import { createSignal, Show } from "solid-js";
+import { expect, fn } from "storybook/test";
 import preview from "../../.storybook/preview";
 import { AppBar, Content } from "./AppBar";
 import { Avatar } from "./Avatar";
@@ -9,6 +10,8 @@ import { InsightsIcon, MenuIcon, OverviewIcon, SettingsIcon, SyncIcon } from "./
 import { List, ListRow } from "./List";
 import { NavMenu } from "./NavMenu";
 import { SectionTitle } from "./Section";
+
+const ref = fn();
 
 const meta = preview.meta({
   title: "AppBar",
@@ -26,6 +29,7 @@ export const All = meta.story({
     return (
       <>
         <AppBar
+          ref={ref}
           title={args.title}
           status={args.status}
           actions={
@@ -83,5 +87,8 @@ export const All = meta.story({
         </Show>
       </>
     );
+  },
+  play: async ({ canvas }) => {
+    await expect(ref).toHaveBeenCalledWith(canvas.getByRole("banner"));
   },
 });
