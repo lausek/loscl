@@ -38,5 +38,11 @@ export const All = meta.story({
     await userEvent.click(canvas.getByRole("button", { name: "Download" }));
     await expect(canvas.queryByText("Invoices")).toBeNull();
     await expect(canvas.getByText("Download")).toHaveAttribute("aria-current", "location");
+    await expect(canvas.getByText("Download")).toHaveFocus();
+
+    canvas.getByRole("button", { name: "Holidays" }).focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(canvas.getByText("Holidays")).toHaveAttribute("aria-current", "location");
+    await expect(canvas.getByText("Holidays")).toHaveFocus();
   },
 });

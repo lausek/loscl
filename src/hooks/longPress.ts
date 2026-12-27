@@ -11,7 +11,7 @@ export interface LongPressHandlers {
 }
 
 /**
- * Pointer handlers to spread on an element, or a `ListRow`'s `buttonProps`, so it tells a tap from a long
+ * Handlers to spread on an element, or a `ListRow`'s `buttonProps`, so it tells a tap from a long
  * press, for touch and mouse alike. A long press never also fires the tap,
  * and a press that starts scrolling is neither.
  */
@@ -29,9 +29,11 @@ export function longPress(handlers: LongPressHandlers) {
 
   return {
     onPointerDown(e: PointerEvent) {
-      if (!e.isPrimary || e.button !== 0) return;
-      cancel();
+      if (!e.isPrimary) return;
+      // Not every long press is followed by a click that resets this.
       fired = false;
+      if (e.button !== 0) return;
+      cancel();
       start = { x: e.clientX, y: e.clientY };
       timer = setTimeout(() => {
         cancel();
@@ -47,6 +49,9 @@ export function longPress(handlers: LongPressHandlers) {
     // The browser cancels the pointer once a touch turns into a scroll.
     onPointerCancel: cancel,
     onPointerLeave: cancel,
+    onKeyDown() {
+      fired = false;
+    },
     onContextMenu(e: MouseEvent) {
       // Android shows its own long-press menu otherwise.
       if (fired || timer) e.preventDefault();
