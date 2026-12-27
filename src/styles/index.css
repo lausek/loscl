@@ -19,3 +19,4 @@
 @import "../components/Section.css" layer(components);
 @import "../components/SegmentedControl.css" layer(components);
 @import "../components/Sheet.css" layer(components);
+@import "../components/Zoomable.css" layer(components);

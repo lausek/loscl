@@ -16,5 +16,6 @@ export * from "./components/ScrollRefresh";
 export * from "./components/Section";
 export * from "./components/SegmentedControl";
 export * from "./components/Sheet";
+export * from "./components/Zoomable";
 export * from "./hooks/longPress";
 export * from "./hooks/useScrollRefresh";

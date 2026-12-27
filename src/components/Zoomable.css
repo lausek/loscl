@@ -1,0 +1,19 @@
+.loscl-zoomable {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  /* Zooming sets the scroll position itself. */
+  overflow-anchor: none;
+  /* One finger scrolls; two are for the component, which zooms. */
+  touch-action: pan-x pan-y;
+}
+.loscl-zoomable:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.loscl-zoomable-content {
+  width: calc(var(--zoom, 1) * 100%);
+}
+.loscl-zoomable-page {
+  height: calc(var(--zoom, 1) * 100%);
+}

@@ -225,3 +225,10 @@ export const MemoryCardIcon = (props: IconProps) => (
     <path d="M5.5 8.5v12h13v-17h-8zM10.5 7v3M13 7v3M15.5 7v3" />
   </Icon>
 );
+
+/** An arrow leaving a box, for what opens in another app. */
+export const ExternalIcon = (props: IconProps) => (
+  <Icon size={props.size}>
+    <path d="M10 5H4.5v14.5H19V14M14 4.5h5.5V10M19 5l-8.5 8.5" />
+  </Icon>
+);
