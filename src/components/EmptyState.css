@@ -1,0 +1,26 @@
+.loscl-empty-state {
+  display: grid;
+  justify-items: center;
+  padding: 48px 24px;
+  text-align: center;
+}
+.loscl-empty-state-icon {
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+.loscl-empty-state-icon .loscl-icon {
+  width: 40px;
+  height: 40px;
+}
+.loscl-empty-state-title {
+  font-weight: 500;
+}
+.loscl-empty-state-subtitle {
+  margin-top: 4px;
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: 14px;
+}
+.loscl-empty-state-action {
+  margin-top: 20px;
+}

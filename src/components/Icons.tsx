@@ -136,3 +136,92 @@ export const HistoryIcon = (props: IconProps) => (
     <path d="M12 7.5V12l3 2" />
   </Icon>
 );
+
+export const FolderIcon = (props: IconProps) => (
+  <Icon size={props.size}>
+    <path d="M3.5 19V5.5h6l2 2.5h9v11z" />
+  </Icon>
+);
+
+/** A folder with an arrow into it. */
+export const MoveIcon = (props: IconProps) => (
+  <Icon size={props.size}>
+    <path d="M3.5 19V5.5h6l2 2.5h9v11z" />
+    <path d="M8 13.5h7M12.5 11l2.5 2.5-2.5 2.5" />
+  </Icon>
+);
+
+/** Two sheets, one in front of the other. */
+export const CopyIcon = (props: IconProps) => (
+  <Icon size={props.size}>
+    <path d="M9 9h11v11H9zM15 9V4H4v11h5" />
+  </Icon>
+);
+
+/** Three dots joined by lines. */
+export const ShareIcon = (props: IconProps) => (
+  <Icon size={props.size}>
+    <circle cx="6" cy="12" r="2.3" />
+    <circle cx="17" cy="5.8" r="2.3" />
+    <circle cx="17" cy="18.2" r="2.3" />
+    <path d="m8 10.9 7-4M8 13.1l7 4" />
+  </Icon>
+);
+
+/** A blank sheet with a folded corner. */
+export const FileIcon = (props: IconProps) => (
+  <Icon size={props.size}>
+    <path d="M5.5 3.5h8l5 5v12h-13zM13.5 3.5v5h5" />
+  </Icon>
+);
+
+/** A sheet with lines of text. */
+export const DocumentIcon = (props: IconProps) => (
+  <Icon size={props.size}>
+    <path d="M5.5 3.5h8l5 5v12h-13zM13.5 3.5v5h5M9 12.5h6M9 16.5h6" />
+  </Icon>
+);
+
+export const ImageIcon = (props: IconProps) => (
+  <Icon size={props.size}>
+    <path d="M3.5 4.5h17v15h-17zM4 17l5-5 4 4 2.5-2.5L20 18" />
+    <circle cx="15.5" cy="9" r="1.4" fill="currentColor" stroke="none" />
+  </Icon>
+);
+
+export const VideoIcon = (props: IconProps) => (
+  <Icon size={props.size}>
+    <path d="M3.5 4.5h17v15h-17z" />
+    <path d="m10 9 5 3-5 3z" fill="currentColor" />
+  </Icon>
+);
+
+/** Two joined notes. */
+export const AudioIcon = (props: IconProps) => (
+  <Icon size={props.size}>
+    <path d="M9 17.5V5.5l10-2v12" />
+    <circle cx="6.5" cy="17.5" r="2.5" />
+    <circle cx="16.5" cy="15.5" r="2.5" />
+  </Icon>
+);
+
+/** A box with a lid. */
+export const ArchiveIcon = (props: IconProps) => (
+  <Icon size={props.size}>
+    <path d="M3.5 4.5h17v4h-17zM5 8.5v11h14v-11M10 12.5h4" />
+  </Icon>
+);
+
+/** A phone, for an app package. */
+export const PhoneIcon = (props: IconProps) => (
+  <Icon size={props.size}>
+    <path d="M6.5 3h11v18h-11zM10.5 17.5h3" />
+  </Icon>
+);
+
+/** A memory card with a cut corner. */
+export const MemoryCardIcon = (props: IconProps) => (
+  <Icon size={props.size}>
+    <path d="M5.5 8.5v12h13v-17h-8zM10.5 7v3M13 7v3M15.5 7v3" />
+  </Icon>
+);
