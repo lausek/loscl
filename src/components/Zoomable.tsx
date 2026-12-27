@@ -31,7 +31,8 @@ export function Zoomable(props: ZoomableProps) {
   let content!: HTMLDivElement;
   let zoom = 1;
   let rest: ReturnType<typeof setTimeout> | undefined;
-  let pinch: { distance: number; zoom: number } | undefined;
+  /** The distance and zoom the pinch started with, and where its center was last. */
+  let pinch: { distance: number; zoom: number; x: number; y: number } | undefined;
 
   /** Zooms while the point of the content at x and y, measured in the frame, stays in place. */
   const zoomTo = (next: number, x = frame.clientWidth / 2, y = frame.clientHeight / 2) => {
@@ -55,6 +56,8 @@ export function Zoomable(props: ZoomableProps) {
   };
 
   const touch = (event: TouchEvent) => {
+    // Other fingers are another distance apart, so they start over from the current zoom.
+    if (event.type !== "touchmove") pinch = undefined;
     const [a, b] = event.touches;
     if (!a || !b) {
       pinch = undefined;
@@ -63,9 +66,14 @@ export function Zoomable(props: ZoomableProps) {
     // The browser would zoom the whole page or scroll instead.
     if (event.cancelable) event.preventDefault();
     const distance = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
-    pinch ??= { distance, zoom };
-    const center = inFrame((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
-    zoomTo((pinch.zoom * distance) / pinch.distance, ...center);
+    const [x, y] = inFrame((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+    pinch ??= { distance, zoom, x, y };
+    // The content follows the fingers, also while they only move and don't zoom.
+    frame.scrollLeft += pinch.x - x;
+    frame.scrollTop += pinch.y - y;
+    pinch.x = x;
+    pinch.y = y;
+    zoomTo((pinch.zoom * distance) / pinch.distance, x, y);
   };
 
   const wheel = (event: WheelEvent) => {

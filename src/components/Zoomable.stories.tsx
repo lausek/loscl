@@ -48,12 +48,28 @@ export const All = meta.story({
     await expect(picture.scrollWidth).toBe(picture.clientWidth);
 
     const width = page.clientWidth;
-    const finger = (identifier: number, x: number) =>
-      new Touch({ identifier, target: page, clientX: x, clientY: 100 });
+    const finger = (identifier: number, x: number, y = 100) =>
+      new Touch({ identifier, target: page, clientX: x, clientY: y });
     fireEvent.touchStart(page, { touches: [finger(1, 100), finger(2, 150)] });
     fireEvent.touchMove(page, { touches: [finger(1, 75), finger(2, 175)] });
-    fireEvent.touchEnd(page, { touches: [] });
     await expect(page.scrollWidth).toBe(width * 2);
+
+    // Moving both fingers in parallel moves the content along.
+    const { scrollLeft, scrollTop } = page;
+    fireEvent.touchMove(page, { touches: [finger(1, 55, 70), finger(2, 155, 70)] });
+    await expect(page.scrollWidth).toBe(width * 2);
+    await expect(Math.round(page.scrollLeft - scrollLeft)).toBe(20);
+    await expect(Math.round(page.scrollTop - scrollTop)).toBe(30);
+
+    // A third finger and lifting one of the first two change neither zoom nor position.
+    const third = finger(3, 195, 70);
+    fireEvent.touchStart(page, { touches: [finger(1, 55, 70), finger(2, 155, 70), third] });
+    fireEvent.touchEnd(page, { touches: [finger(2, 155, 70), third] });
+    fireEvent.touchMove(page, { touches: [finger(2, 155, 70), third] });
+    await expect(page.scrollWidth).toBe(width * 2);
+    await expect(Math.round(page.scrollLeft - scrollLeft)).toBe(20);
+    await expect(Math.round(page.scrollTop - scrollTop)).toBe(30);
+    fireEvent.touchEnd(page, { touches: [] });
     await waitFor(() => expect(onZoom).toHaveBeenLastCalledWith(2));
 
     page.focus();
