@@ -1,0 +1,41 @@
+.loscl-breadcrumbs {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.loscl-breadcrumbs-list {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  list-style: none;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.loscl-breadcrumbs-item {
+  display: flex;
+  align-items: center;
+}
+.loscl-breadcrumb {
+  padding: 9px 6px;
+  color: var(--muted);
+}
+.loscl-breadcrumb:focus-visible {
+  outline: 2px solid var(--focus-ring, var(--accent));
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  button.loscl-breadcrumb:hover {
+    background: color-mix(in srgb, var(--ink) 4%, transparent);
+    color: var(--ink);
+  }
+}
+button.loscl-breadcrumb:active {
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  color: var(--ink);
+}
+.loscl-breadcrumb-current {
+  color: var(--ink);
+  font-weight: 500;
+}
+.loscl-breadcrumb-separator {
+  color: var(--muted);
+}
